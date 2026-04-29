@@ -145,6 +145,7 @@ int msglenbytes;          /* message length in bytes */
 "\t-rnnn\tSet MD6 number r of rounds to nn (0<=r<=255; default is 40+(d/4).\n"
 "\t-snnn\tMeasure time to perform nnn MD6 initializations (nnn optional).\n"
 "\t-t\tTurn on printing of elapsed times and bytes/second.\n"
+"\t-T\tTurn on printing of current time and date.\n"
 "For each file given, md6sum prints a line of the form: \n"
 "\thashvalue filename\n"
 "If file is `-', or if no files are given, standard input is used.\n"
@@ -219,6 +220,7 @@ void end_timer()
 }
 
 int print_times = 0;
+int supress_tod = 1;
 
 void print_time()
 { double elapsed_time = end_time - start_time;
@@ -659,6 +661,12 @@ void optt()
   print_times = 1;
 }
 
+void optT()
+/* turn on date/time header */
+{
+  supress_tod = 0;
+}
+
 /* Routine to print hashvalue filename line.
 ** Prints time_of_day first if it hasn't been printed already.
 */
@@ -667,6 +675,7 @@ int tod_printed = 0;
 
 void print_tod()
 { /* print time-of-day if it hasn't been printed yet. */
+  if (supress_tod) { return; }
   time_t now;
   if (!tod_printed)
     { time(&now);
@@ -773,6 +782,7 @@ int main(int argc, char **argv)
 	    case 'r': optr(argv[i]); printf("-r%d\n",r); break;
 	    case 's': opts(argv[i]); break; 
 	    case 't': optt(); break;
+	    case 'T': optT(); break;
 	    default:  hash_file(argv[i]);
 	              encode(encfilename,argv[i]);
 		      print_hash(encfilename);
