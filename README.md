@@ -9,4 +9,4 @@ Clone or download the repo, then ```make```.
 
 ## License
 
-Original and derivative code - MIT  
+[Original](https://web.archive.org/web/20110610225238/http://groups.csail.mit.edu/cis/md6/code/md6_c_code-2009-04-15.zip) and derivative code - MIT  
